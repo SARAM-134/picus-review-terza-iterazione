@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PICUS · Obiettivi Della Prossima Review</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="slide-02.css"><link rel="stylesheet" href="slide-09.css">
+</head>
+<body>
+<div class="stage animate plan-page" id="stage">
+<header><div class="brands"><img class="picus-logo" src="picus.png" alt="Logo PICUS"><span class="divider" aria-hidden="true"></span><div class="squad-head"><img src="architecture_squad_logo_trasparente.png" alt="Logo originale Architecture Squad"><span>ARCHITECTURE<br>SQUAD</span></div></div><div class="header-note">SOFTWARE ARCHITECTURE DESIGN<br>GRUPPO 02 · REVIEW 03</div></header>
+<main><div class="plan-heading"><div class="eyebrow">Prossima Review · Piano Finale</div><h1>Le <em>Prossime Priorità</em></h1><p>Obiettivi Architetturali e Qualità Da Migliorare</p></div>
+<div class="priority-grid" role="group" aria-label="Seleziona una priorità da evidenziare">
+<button class="priority-card" style="--intro:.12s" type="button" aria-pressed="true"><span class="priority-number">01</span><span class="priority-title">Affidabilità</span><span class="priority-description">Backup, Ripristino e Monitoraggio Dei Guasti.</span></button>
+<button class="priority-card" style="--intro:.19s" type="button" aria-pressed="false"><span class="priority-number">02</span><span class="priority-title">Scalabilità</span><span class="priority-description">Sessioni Condivise O Stateless; Più Istanze.</span></button>
+<button class="priority-card" style="--intro:.26s" type="button" aria-pressed="false"><span class="priority-number">03</span><span class="priority-title">Sicurezza</span><span class="priority-description">Test Su Permessi, CSRF e Protezione Dei Dati.</span></button>
+<button class="priority-card" style="--intro:.33s" type="button" aria-pressed="false"><span class="priority-number">04</span><span class="priority-title">Manutenibilità</span><span class="priority-description">Ridurre Accoppiamento e Regressioni Tra Moduli.</span></button>
+<button class="priority-card" style="--intro:.40s" type="button" aria-pressed="false"><span class="priority-number">05</span><span class="priority-title">Testabilità e Verificabilità</span><span class="priority-description">Ampliare I Test OPT–Banco; Verificare Autorizzazioni e Transizioni Nella CI.</span></button>
+<button class="priority-card" style="--intro:.47s" type="button" aria-pressed="false"><span class="priority-number">06</span><span class="priority-title">Correttezza e Validazione Dei Dati</span><span class="priority-description">Validazione Avanzata Dei Campi Per Prevenire Errori e Migliorare L’Esperienza Utente.</span></button>
+</div></main>
+<footer><span>UNIVERSITÀ DEGLI STUDI DI NAPOLI FEDERICO II</span><div class="buttons"><a class="navlink" href="slide-07.html">← Indietro</a><button id="pause-focus" type="button" aria-pressed="false">Pausa Evidenziazione</button><button id="replay" type="button">↻ Rivedi Animazione</button><button id="fullscreen" type="button">Schermo Intero</button><span class="page">09</span></div></footer><div class="bar" aria-hidden="true"></div>
+</div>
+<script>
+const stage = document.getElementById('stage');
+const priorities = [...document.querySelectorAll('.priority-card')];
+const pause = document.getElementById('pause-focus');
+let active = 0;
+let timer = null;
+let pointerOnCard = false;
+let keyboardOnCard = false;
+function activate(index) { active = (index + priorities.length) % priorities.length; priorities.forEach((card,i) => card.setAttribute('aria-pressed',String(i === active))); }
+function setRunning(running) { if (timer !== null) clearInterval(timer); timer = null; if (running) timer = setInterval(() => { if (!pointerOnCard && !keyboardOnCard) activate(active + 1); },2200); pause.setAttribute('aria-pressed',String(!running)); pause.textContent = running ? 'Pausa Evidenziazione' : 'Riprendi Evidenziazione'; }
+priorities.forEach((card,i) => {
+  card.addEventListener('mouseenter', () => { pointerOnCard = true; activate(i); });
+  card.addEventListener('mouseleave', () => { pointerOnCard = false; });
+  card.addEventListener('focus', () => { keyboardOnCard = true; activate(i); });
+  card.addEventListener('blur', () => { keyboardOnCard = false; });
+});
+pause.addEventListener('click',() => setRunning(timer === null));
+document.getElementById('replay').addEventListener('click', () => { stage.classList.remove('animate'); activate(0); setRunning(!window.matchMedia('(prefers-reduced-motion: reduce)').matches); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('animate'))); });
+document.getElementById('fullscreen').addEventListener('click', async () => { if (window.parent !== window) { window.parent.postMessage('picus-toggle-fullscreen', '*'); return; } try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (error) { console.error('Schermo intero non disponibile', error); } });
+document.addEventListener('keydown', event => { if (event.key === 'ArrowLeft' && !event.altKey && !event.ctrlKey && !event.metaKey) location.href = 'slide-07.html'; });
+setRunning(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script>
+</body>
+</html>

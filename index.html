@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PICUS · Terza Iterazione</title>
+<style>html,body{height:100%;margin:0;overflow:hidden;background:#fff}iframe{display:block;width:100%;height:100%;border:0}</style></head>
+<body><iframe id="presentation" title="Presentazione PICUS" src="copertina.html" allow="fullscreen" allowfullscreen></iframe>
+<script>
+window.addEventListener('message', async event => {
+  const frame = document.getElementById('presentation');
+  if (event.source !== frame.contentWindow || event.data !== 'picus-toggle-fullscreen') return;
+  try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
+  catch (error) { console.error('Schermo intero non disponibile', error); }
+});
+</script></body></html>

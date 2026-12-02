@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PICUS · User Story Della Terza Iterazione</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="slide-02.css"><link rel="stylesheet" href="slide-03.css">
+</head>
+<body>
+<div class="stage animate stories-page" id="stage">
+<header><div class="brands"><img class="picus-logo" src="picus.png" alt="Logo PICUS"><span class="divider" aria-hidden="true"></span><div class="squad-head"><img src="architecture_squad_logo_trasparente.png" alt="Logo originale Architecture Squad"><span>ARCHITECTURE<br>SQUAD</span></div></div><div class="header-note">SOFTWARE ARCHITECTURE DESIGN<br>GRUPPO 02 · REVIEW 03</div></header>
+<main><div class="stories-heading"><div class="eyebrow">Terza Iterazione · Incremento Funzionale</div><h1>Le User Story <em>Del Team</em></h1><p>Le Funzionalità Della Terza Iterazione, In Un’Unica Vista</p></div>
+<div class="story-groups">
+  <section class="story-group" style="--delay:.48s" aria-labelledby="incarichi"><h2 class="group-title" id="incarichi">Richieste e Incarichi <span>04</span></h2><ul class="stories">
+    <li class="story-row"><span class="story-code">4.3</span><div class="story-text"><h3>Modalità Di Erogazione</h3><p>Luigi Gargiulo</p></div><span class="story-status">Done</span></li>
+    <li class="story-row"><span class="story-code">5.1</span><div class="story-text"><h3>Presa Visione Notifica Erogatore</h3><p>Daniele Di Sarno · Federica Mottola</p></div><span class="story-status">Done</span></li>
+    <li class="story-row"><span class="story-code">5.2</span><div class="story-text"><h3>Revoca Richiesta Per Timeout</h3><p>Sara Martino</p></div><span class="story-status">Done</span></li>
+    <li class="story-row"><span class="story-code">7.1</span><div class="story-text"><h3>Stato Di Avanzamento Richieste</h3><p>Andrea Lieto</p></div><span class="story-status">Done</span></li>
+  </ul></section>
+  <section class="story-group" style="--delay:1.12s" aria-labelledby="monitoraggio"><h2 class="group-title" id="monitoraggio">Monitoring e Comunicazioni <span>06</span></h2><ul class="stories">
+    <li class="story-row"><span class="story-code">6.1</span><div class="story-text"><h3>Report Trimestrali Operatori</h3><p>Daniele Di Sarno · Federica Mottola</p></div><span class="story-status">Done</span></li>
+    <li class="story-row"><span class="story-code">6.2</span><div class="story-text"><h3>Dati Quantitativi Delle OPT</h3><p>Luigi Gargiulo</p></div><span class="story-status">Done</span></li>
+    <li class="story-row"><span class="story-code">6.3</span><div class="story-text"><h3>Aggregazione Dati PICUS</h3><p>Francesco Pio Mainolfi · Valentino Alberobello</p></div><span class="story-status">Done</span></li>
+    <li class="story-row"><span class="story-code">8.1</span><div class="story-text"><h3>Gestione Gruppi Di Destinatari</h3><p>Giuseppe D’Angelo</p></div><span class="story-status">Done</span></li>
+    <li class="story-row"><span class="story-code">8.2</span><div class="story-text"><h3>Invio Comunicazioni</h3><p>Giuseppe D’Angelo</p></div><span class="story-status">Done</span></li>
+    <li class="story-row"><span class="story-code">8.3</span><div class="story-text"><h3>Promemoria Scheda Trimestrale</h3><p>Sara Martino</p></div><span class="story-status">Done</span></li>
+  </ul></section>
+</div></main>
+<footer><span>UNIVERSITÀ DEGLI STUDI DI NAPOLI FEDERICO II</span><div class="buttons"><a class="navlink" href="slide-02.html">← Indietro</a><button id="replay" type="button">↻ Rivedi Animazione</button><button id="fullscreen" type="button">Schermo Intero</button><a class="navlink" href="slide-06.html">Avanti →</a><span class="page">03</span></div></footer><div class="bar" aria-hidden="true"></div>
+</div>
+<script>
+const stage = document.getElementById('stage');
+document.getElementById('replay').addEventListener('click', () => { stage.classList.remove('animate'); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('animate'))); });
+document.getElementById('fullscreen').addEventListener('click', async () => { if (window.parent !== window) { window.parent.postMessage('picus-toggle-fullscreen', '*'); return; } try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (error) { console.error('Schermo intero non disponibile', error); } });
+document.addEventListener('keydown', event => { if (event.altKey || event.ctrlKey || event.metaKey) return; if (event.key === 'ArrowLeft') location.href = 'slide-02.html'; if (event.key === 'ArrowRight') location.href = 'slide-06.html'; });
+</script>
+</body>
+</html>

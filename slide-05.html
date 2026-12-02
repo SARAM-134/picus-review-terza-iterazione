@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PICUS · Module View</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="slide-02.css"><link rel="stylesheet" href="slide-05.css">
+</head>
+<body>
+<div class="stage animate module-page" id="stage">
+<header><div class="brands"><img class="picus-logo" src="picus.png" alt="Logo PICUS"><span class="divider" aria-hidden="true"></span><div class="squad-head"><img src="architecture_squad_logo_trasparente.png" alt="Logo originale Architecture Squad"><span>ARCHITECTURE<br>SQUAD</span></div></div><div class="header-note">SOFTWARE ARCHITECTURE DESIGN<br>GRUPPO 02 · REVIEW 03</div></header>
+<main><div class="module-heading"><div class="eyebrow">Terza Iterazione · Architettura</div><h1>Module View <em>— Confini Preservati</em></h1><p>Monolite Modulare: Dipendenze Cross-Modulo Attraverso .api</p></div>
+<figure class="graph-frame"><div class="graph" id="diagram" aria-label="Diagramma originale Module View"><p class="graph-error">Caricamento Del Grafico…</p></div></figure>
+<div class="graph-meta"><p>8 Moduli · Separazione Per Responsabilità · ArchUnit Controlla I Vincoli Del Grafo</p><button id="open-graph" type="button" disabled>Ingrandisci Grafico</button></div></main>
+<footer><span>UNIVERSITÀ DEGLI STUDI DI NAPOLI FEDERICO II</span><div class="buttons"><a class="navlink" href="slide-08.html">← Indietro</a><button id="replay" type="button">↻ Rivedi Animazione</button><button id="fullscreen" type="button">Schermo Intero</button><a class="navlink" href="slide-07.html">Avanti →</a><span class="page">07</span></div></footer><div class="bar" aria-hidden="true"></div>
+</div>
+<dialog class="graph-dialog" id="graph-dialog"><div class="dialog-head"><h2>Module View</h2><div class="zoom-controls"><button id="zoom-out" type="button" aria-label="Riduci Grafico">−</button><span id="zoom-level" aria-live="polite">100%</span><button id="zoom-in" type="button" aria-label="Ingrandisci Grafico">+</button><button id="close-graph" type="button">Chiudi</button></div></div><div class="dialog-viewport" id="graph-zoom"></div></dialog>
+<pre id="diagram-source" hidden>flowchart TB
+    subgraph dashboard[&quot;dashboard (compositore top-level)&quot;]
+        direction TB
+        dash_web[&quot;web&quot;]
+    end
+
+    subgraph monitoring[&quot;monitoring&quot;]
+        direction TB
+        mon_web[&quot;web&quot;]
+        mon_app[&quot;application&quot;]
+        mon_dom[&quot;domain&quot;]
+        mon_inf[&quot;infrastructure&quot;]
+    end
+
+    subgraph communication[&quot;communication&quot;]
+        direction TB
+        com_web[&quot;web&quot;]
+        com_app[&quot;application&quot;]
+        com_dom[&quot;domain&quot;]
+        com_inf[&quot;infrastructure&quot;]
+    end
+
+    subgraph notifications[&quot;notifications&quot;]
+        direction TB
+        not_web[&quot;web&quot;]
+        not_app[&quot;application&quot;]
+        not_dom[&quot;domain&quot;]
+    end
+
+    subgraph appointments[&quot;appointments&quot;]
+        direction TB
+        app_web[&quot;web&quot;]
+        app_app[&quot;application&quot;]
+        app_dom[&quot;domain&quot;]
+    end
+
+    subgraph requests[&quot;requests&quot;]
+        direction TB
+        req_web[&quot;web&quot;]
+        req_app[&quot;application&quot;]
+        req_dom[&quot;domain&quot;]
+    end
+
+    subgraph catalog[&quot;catalog&quot;]
+        direction TB
+        cat_web[&quot;web&quot;]
+        cat_app[&quot;application&quot;]
+        cat_dom[&quot;domain&quot;]
+        cat_inf[&quot;infrastructure&quot;]
+    end
+
+    subgraph account[&quot;account (modulo foglia)&quot;]
+        direction TB
+        acc_web[&quot;web&quot;]
+        acc_app[&quot;application&quot;]
+        acc_dom[&quot;domain&quot;]
+        acc_inf[&quot;infrastructure&quot;]
+    end
+
+    %% Contratti pubblici (.api) — nessun ciclo (verificato da ArchUnit ModularArchitectureTest)
+    acc_api([&quot;account.api&lt;br/&gt;(+ SPI OperatoreMisurePort)&quot;])
+    cat_api([&quot;catalog.api&quot;])
+    req_api([&quot;requests.api&lt;br/&gt;(+ Eventi Richiesta)&quot;])
+    app_api([&quot;appointments.api&lt;br/&gt;(+ AppuntamentoCalendarizzatoEvent)&quot;])
+    not_api([&quot;notifications.api&lt;br/&gt;(+ Eventi Incarico/Riprogr.)&quot;])
+    com_api([&quot;communication.api&quot;])
+    mon_api([&quot;monitoring.api&quot;])
+
+    %% 0..13 Dipendenze interne ai moduli (grigio)
+    acc_web --&gt; acc_app
+    acc_app --&gt; acc_dom
+    cat_web --&gt; cat_app
+    cat_app --&gt; cat_dom
+    req_web --&gt; req_app
+    req_app --&gt; req_dom
+    app_web --&gt; app_app
+    app_app --&gt; app_dom
+    not_web --&gt; not_app
+    not_app --&gt; not_dom
+    com_web --&gt; com_app
+    com_app --&gt; com_dom
+    mon_web --&gt; mon_app
+    mon_app --&gt; mon_dom
+
+    %% 14..17 Infrastructure implementa porte / carica dati nel domain (arancione tratteggiato)
+    acc_inf -.-&gt; acc_dom
+    cat_inf -.-&gt; cat_dom
+    com_inf -.-&gt; com_dom
+    mon_inf -.-&gt; mon_dom
+
+    %% 18..24 Application implementa la propria API (viola tratteggiato)
+    acc_app -.-&gt; acc_api
+    cat_app -.-&gt; cat_api
+    req_app -.-&gt; req_api
+    app_app -.-&gt; app_api
+    not_app -.-&gt; not_api
+    com_app -.-&gt; com_api
+    mon_app -.-&gt; mon_api
+
+    %% 25..42 Uses cross-modulo esclusivamente tramite .api — DAG aciclico (blu)
+    cat_app --&gt; acc_api
+    req_app --&gt; acc_api
+    req_app --&gt; cat_api
+    app_app --&gt; acc_api
+    app_app --&gt; cat_api
+    app_app --&gt; req_api
+    not_app --&gt; acc_api
+    not_app --&gt; req_api
+    not_app --&gt; app_api
+    com_app --&gt; acc_api
+    com_app --&gt; req_api
+    com_app --&gt; app_api
+    com_app --&gt; not_api
+    mon_app --&gt; acc_api
+    mon_app --&gt; cat_api
+    mon_app --&gt; com_api
+    dash_web --&gt; acc_api
+    dash_web --&gt; cat_api
+    dash_web --&gt; req_api
+
+    %% Styling blocchetti (nodi) viola
+    classDef violaNode fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
+    classDef violaApi fill:#ddd6fe,stroke:#6d28d9,stroke-width:2px,color:#2e1065
+    class dash_web,mon_web,mon_app,mon_dom,mon_inf,com_web,com_app,com_dom,com_inf,not_web,not_app,not_dom,app_web,app_app,app_dom,req_web,req_app,req_dom,cat_web,cat_app,cat_dom,cat_inf,acc_web,acc_app,acc_dom,acc_inf violaNode
+    class acc_api,cat_api,req_api,app_api,not_api,com_api,mon_api violaApi
+
+    %% Styling subgraph viola chiaro
+    style dashboard fill:#f5f3ff,stroke:#8b5cf6,stroke-width:1.5px,color:#4c1d95
+    style monitoring fill:#f5f3ff,stroke:#8b5cf6,stroke-width:1.5px,color:#4c1d95
+    style communication fill:#f5f3ff,stroke:#8b5cf6,stroke-width:1.5px,color:#4c1d95
+    style notifications fill:#f5f3ff,stroke:#8b5cf6,stroke-width:1.5px,color:#4c1d95
+    style appointments fill:#f5f3ff,stroke:#8b5cf6,stroke-width:1.5px,color:#4c1d95
+    style requests fill:#f5f3ff,stroke:#8b5cf6,stroke-width:1.5px,color:#4c1d95
+    style catalog fill:#f5f3ff,stroke:#8b5cf6,stroke-width:1.5px,color:#4c1d95
+    style account fill:#f5f3ff,stroke:#8b5cf6,stroke-width:1.5px,color:#4c1d95
+
+    %% Styling archi per tipologia di relazione
+    linkStyle 0,1,2,3,4,5,6,7,8,9,10,11,12,13 stroke:#888888,stroke-width:1.5px
+    linkStyle 14,15,16,17 stroke:#e67e22,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 18,19,20,21,22,23,24 stroke:#d980fa,stroke-width:2px,stroke-dasharray: 5 5
+    linkStyle 25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43 stroke:#54a0ff,stroke-width:2px</pre>
+<script src="mermaid-v12.min.js"></script>
+<script>
+const stage = document.getElementById('stage');
+document.getElementById('replay').addEventListener('click', () => { stage.classList.remove('animate'); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('animate'))); });
+document.getElementById('fullscreen').addEventListener('click', async () => { if (window.parent !== window) { window.parent.postMessage('picus-toggle-fullscreen', '*'); return; } try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (error) { console.error('Schermo intero non disponibile', error); } });
+document.addEventListener('keydown', event => { if (event.altKey || event.ctrlKey || event.metaKey || document.getElementById('graph-dialog').open) return; if (event.key === 'ArrowLeft') location.href = 'slide-08.html'; if (event.key === 'ArrowRight') location.href = 'slide-07.html'; });
+const diagram = document.getElementById('diagram');
+const dialog = document.getElementById('graph-dialog');
+let zoom = 100;
+const viewport = document.getElementById('graph-zoom');
+function showZoom() {
+  const svg = viewport.querySelector('svg');
+  if (svg) {
+    const baseWidth = Math.max(900, viewport.clientWidth - 2);
+    svg.style.width = `${Math.round(baseWidth * zoom / 100)}px`;
+    svg.style.maxWidth = 'none';
+    svg.style.minWidth = '0';
+    svg.style.height = 'auto';
+  }
+  document.getElementById('zoom-level').textContent = `${zoom}%`;
+}
+document.getElementById('open-graph').addEventListener('click', () => {
+  const svg = diagram.querySelector('svg');
+  if (!svg) return;
+  zoom = 100;
+  viewport.replaceChildren(svg.cloneNode(true));
+  dialog.showModal();
+  showZoom();
+});
+window.addEventListener('resize', () => { if (dialog.open) showZoom(); });
+document.getElementById('zoom-in').addEventListener('click', () => { zoom = Math.min(300, zoom + 25); showZoom(); });
+document.getElementById('zoom-out').addEventListener('click', () => { zoom = Math.max(75, zoom - 25); showZoom(); });
+document.getElementById('close-graph').addEventListener('click', () => dialog.close());
+(async () => { try { if (typeof mermaid === 'undefined') throw new Error('Libreria Mermaid non disponibile'); mermaid.initialize({ startOnLoad:false, securityLevel:'strict', layout:'elk', look:'classic', theme:'default', elk:{ mergeEdges:false, nodePlacementStrategy:'LINEAR_SEGMENTS' }, flowchart:{ curve:'stepAfter', nodeSpacing:60, rankSpacing:90, useMaxWidth:false } }); const source = document.getElementById('diagram-source').textContent; const result = await mermaid.render('module-view-originale', source); diagram.innerHTML = result.svg; document.getElementById('open-graph').disabled = false; } catch (error) { console.error(error); diagram.replaceChildren(); const message = document.createElement('p'); message.className = 'graph-error'; message.textContent = 'Impossibile Caricare Il Grafico. Verifica Che Il File Mermaid Sia Presente.'; diagram.appendChild(message); } })();
+</script>
+</body>
+</html>

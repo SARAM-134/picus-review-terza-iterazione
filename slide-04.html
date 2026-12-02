@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PICUS · Evoluzione Della Baseline</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="slide-02.css"><link rel="stylesheet" href="slide-04.css">
+</head>
+<body>
+<div class="stage animate baseline-page" id="stage">
+<header><div class="brands"><img class="picus-logo" src="picus.png" alt="Logo PICUS"><span class="divider" aria-hidden="true"></span><div class="squad-head"><img src="architecture_squad_logo_trasparente.png" alt="Logo originale Architecture Squad"><span>ARCHITECTURE<br>SQUAD</span></div></div><div class="header-note">SOFTWARE ARCHITECTURE DESIGN<br>GRUPPO 02 · REVIEW 03</div></header>
+<main><div class="baseline-heading"><div class="eyebrow">Terza Iterazione · Architettura</div><h1>Evoluzione <em>Della Baseline</em></h1><p>Confronto Diretto Con La Seconda Review</p></div>
+<div class="comparison" role="table" aria-label="Confronto tra la seconda e la terza review">
+  <div class="comparison-head" role="row"><span role="columnheader">Area</span><span role="columnheader"><strong>Prima</strong>Seconda Review</span><span role="columnheader"><strong>Ora</strong>Terza Review</span></div>
+  <div class="comparison-list" role="rowgroup">
+    <div class="comparison-row" role="row" style="--delay:.48s"><span class="comparison-area" role="rowheader">Moduli</span><span class="before-value" role="cell">5 Moduli Funzionali</span><span class="after-value" role="cell">8 Package Funzionali, Incluso Monitoring</span></div>
+    <div class="comparison-row" role="row" style="--delay:.65s"><span class="comparison-area" role="rowheader">Dati</span><span class="before-value" role="cell">H2 Locale</span><span class="after-value" role="cell">PostgreSQL Neon + Flyway</span></div>
+    <div class="comparison-row" role="row" style="--delay:.82s"><span class="comparison-area" role="rowheader">Sicurezza</span><span class="before-value" role="cell">Controlli Applicativi Sui Ruoli</span><span class="after-value" role="cell">SecurityFilterChain + CSRF</span></div>
+    <div class="comparison-row" role="row" style="--delay:.99s"><span class="comparison-area" role="rowheader">Qualità</span><span class="before-value" role="cell">Regole Architetturali Definite</span><span class="after-value" role="cell">ArchUnit: Cicli e Confini Verificati</span></div>
+    <div class="comparison-row" role="row" style="--delay:1.16s"><span class="comparison-area" role="rowheader">Deployment</span><span class="before-value" role="cell">Nodo Locale / Target Iniziale</span><span class="after-value" role="cell">Docker + Render + CI/CD</span></div>
+  </div>
+</div></main>
+<footer><span>UNIVERSITÀ DEGLI STUDI DI NAPOLI FEDERICO II</span><div class="buttons"><a class="navlink" href="slide-06.html">← Indietro</a><button id="replay" type="button">↻ Rivedi Animazione</button><button id="fullscreen" type="button">Schermo Intero</button><a class="navlink" href="slide-08.html">Avanti →</a><span class="page">05</span></div></footer><div class="bar" aria-hidden="true"></div>
+</div>
+<script>
+const stage = document.getElementById('stage');
+document.getElementById('replay').addEventListener('click', () => { stage.classList.remove('animate'); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('animate'))); });
+document.getElementById('fullscreen').addEventListener('click', async () => { if (window.parent !== window) { window.parent.postMessage('picus-toggle-fullscreen', '*'); return; } try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (error) { console.error('Schermo intero non disponibile', error); } });
+document.addEventListener('keydown', event => { if (event.altKey || event.ctrlKey || event.metaKey) return; if (event.key === 'ArrowLeft') location.href = 'slide-06.html'; if (event.key === 'ArrowRight') location.href = 'slide-08.html'; });
+</script>
+</body>
+</html>

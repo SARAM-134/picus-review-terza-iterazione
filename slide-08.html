@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PICUS · Monitoring Trimestrale</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="slide-02.css"><link rel="stylesheet" href="slide-08.css">
+</head>
+<body>
+<div class="stage animate monitoring-page" id="stage">
+<header><div class="brands"><img class="picus-logo" src="picus.png" alt="Logo PICUS"><span class="divider" aria-hidden="true"></span><div class="squad-head"><img src="architecture_squad_logo_trasparente.png" alt="Logo originale Architecture Squad"><span>ARCHITECTURE<br>SQUAD</span></div></div><div class="header-note">SOFTWARE ARCHITECTURE DESIGN<br>GRUPPO 02 · REVIEW 03</div></header>
+<main><div class="monitoring-heading"><div class="eyebrow">Terza Iterazione · Monitoring</div><h1>Report e <em>Quantitativi OPT</em></h1><p>Dati Trimestrali e Consultazione Differenziata Per Ruolo</p></div>
+<div class="monitoring-flow" aria-label="Flussi distinti dell'operatore e dell'OPT verso il Banco">
+  <section class="monitor-card monitor-operator" style="--intro:.40s"><span class="monitor-label">Scheda Trimestrale</span><h2>Operatore</h2><ul><li>Scheda Per Operatori Abilitati</li><li>Stati, Promemoria e Consultazione Banco</li><li>Esportazione Dati Prevista</li></ul></section>
+  <section class="monitor-card monitor-opt" style="--intro:.65s"><span class="monitor-label">Dati Quantitativi</span><h2>OPT</h2><ul><li>Quantitativi Per Misura e Trimestre</li><li>Assistiti Per Categorie, Volontari e Personale</li><li>Stati: Bozza → Inviata</li></ul></section>
+  <div class="wires" aria-hidden="true"><div class="wire wire-top"></div><div class="wire wire-bottom"></div></div>
+  <section class="monitor-card monitor-bank" style="--intro:.90s"><span class="monitor-label">Consultazione e Aggregazione</span><h2>Banco</h2><ul><li>Visualizzazione Delle Rendicontazioni Inviate</li><li>Aggregazione Trimestrale</li><li>Riepiloghi ed Export CSV</li></ul></section>
+</div><p class="monitor-note"><strong>Privacy</strong><span>Persistenza Distinta Per I Flussi Operatore e OPT. Nessun Dato Anagrafico Dei Beneficiari.</span></p></main>
+<footer><span>UNIVERSITÀ DEGLI STUDI DI NAPOLI FEDERICO II</span><div class="buttons"><a class="navlink" href="slide-04.html">← Indietro</a><button id="pause-flow" type="button" aria-pressed="false">Pausa Flusso</button><button id="replay" type="button">↻ Rivedi Animazione</button><button id="fullscreen" type="button">Schermo Intero</button><a class="navlink" href="slide-05.html">Avanti →</a><span class="page">06</span></div></footer><div class="bar" aria-hidden="true"></div>
+</div>
+<script>
+const stage = document.getElementById('stage');
+document.getElementById('replay').addEventListener('click', () => { stage.classList.remove('animate'); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('animate'))); });
+const pause = document.getElementById('pause-flow');
+pause.addEventListener('click', () => { const paused = stage.classList.toggle('paused'); pause.setAttribute('aria-pressed', String(paused)); pause.textContent = paused ? 'Riprendi Flusso' : 'Pausa Flusso'; });
+document.getElementById('fullscreen').addEventListener('click', async () => { if (window.parent !== window) { window.parent.postMessage('picus-toggle-fullscreen', '*'); return; } try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (error) { console.error('Schermo intero non disponibile', error); } });
+document.addEventListener('keydown', event => { if (event.altKey || event.ctrlKey || event.metaKey) return; if (event.key === 'ArrowLeft') location.href = 'slide-04.html'; if (event.key === 'ArrowRight') location.href = 'slide-05.html'; });
+</script>
+</body>
+</html>

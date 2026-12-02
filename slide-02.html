@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PICUS · Obiettivo Dell’Incremento</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="slide-02.css">
+</head>
+<body>
+<div class="stage animate objectives-page" id="stage">
+<header><div class="brands"><img class="picus-logo" src="picus.png" alt="Logo PICUS"><span class="divider" aria-hidden="true"></span><div class="squad-head"><img src="architecture_squad_logo_trasparente.png" alt="Logo originale Architecture Squad"><span>ARCHITECTURE<br>SQUAD</span></div></div><div class="header-note">SOFTWARE ARCHITECTURE DESIGN<br>GRUPPO 02 · REVIEW 03</div></header>
+<main>
+  <div class="objectives-intro"><div class="eyebrow">Terza Iterazione · Obiettivi</div><h1>Obiettivo <em>Dell’Incremento</em></h1><p>Dal Flusso MVP Alla Robustezza Architetturale e Alla Rendicontazione</p></div>
+  <div class="objective-grid">
+    <section class="objective" style="--delay:.48s"><div class="objective-number" aria-hidden="true">01</div><h2>Consolidare<br>La Baseline</h2><ul><li>Ruoli e CSRF</li><li>Confini Modulari Senza Cicli</li><li>Stati Delle Richieste Centralizzati</li></ul></section>
+    <section class="objective" style="--delay:.96s"><div class="objective-number" aria-hidden="true">02</div><h2>Rendere Distribuibile<br>PICUS</h2><ul><li>PostgreSQL Neon + Flyway</li><li>Pipeline CI/CD Automatica</li><li>Deploy Docker su Render</li></ul></section>
+    <section class="objective" style="--delay:1.44s"><div class="objective-number" aria-hidden="true">03</div><h2>Ampliare Il Valore<br>Dell’MVP</h2><ul><li>Report Trimestrali e Quantitativi OPT</li><li>Modalità di Erogazione</li><li>Comunicazioni e Notifiche</li></ul></section>
+  </div>
+</main>
+<footer><span>UNIVERSITÀ DEGLI STUDI DI NAPOLI FEDERICO II</span><div class="buttons"><a class="navlink" href="copertina.html">← Indietro</a><button id="replay" type="button">↻ Rivedi Animazione</button><button id="fullscreen" type="button">Schermo Intero</button><a class="navlink" href="slide-03.html">Avanti →</a><span class="page">02</span></div></footer><div class="bar" aria-hidden="true"></div>
+</div>
+<script>
+const stage = document.getElementById('stage');
+document.getElementById('replay').addEventListener('click', () => { stage.classList.remove('animate'); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('animate'))); });
+document.getElementById('fullscreen').addEventListener('click', async () => { if (window.parent !== window) { window.parent.postMessage('picus-toggle-fullscreen', '*'); return; } try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (error) { console.error('Schermo intero non disponibile', error); } });
+document.addEventListener('keydown', event => { if (event.altKey || event.ctrlKey || event.metaKey) return; if (event.key === 'ArrowLeft') location.href = 'copertina.html'; if (event.key === 'ArrowRight') location.href = 'slide-03.html'; });
+</script>
+</body>
+</html>

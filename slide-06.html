@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PICUS · Deployment View</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="slide-02.css"><link rel="stylesheet" href="slide-06.css">
+</head>
+<body>
+<div class="stage animate deployment-page" id="stage">
+<header><div class="brands"><img class="picus-logo" src="picus.png" alt="Logo PICUS"><span class="divider" aria-hidden="true"></span><div class="squad-head"><img src="architecture_squad_logo_trasparente.png" alt="Logo originale Architecture Squad"><span>ARCHITECTURE<br>SQUAD</span></div></div><div class="header-note">SOFTWARE ARCHITECTURE DESIGN<br>GRUPPO 02 · REVIEW 03</div></header>
+<main><div class="deploy-heading"><div class="eyebrow">Terza Iterazione · Architettura</div><h1>Deployment View <em>— Dal Locale Al Cloud</em></h1><p>Una Pipeline Sequenziale Per Proteggere Database e Deploy</p></div>
+<div class="pipeline" aria-label="Flusso di rilascio: GitHub, Verify, Migrate, Deploy"><div class="flow-track" aria-hidden="true"></div>
+  <section class="flow-step" style="--phase:0s;--intro:.35s"><div class="flow-node" aria-hidden="true">01</div><h2>GitHub</h2><p>Merge su main</p></section>
+  <section class="flow-step" style="--phase:2s;--intro:.52s"><div class="flow-node" aria-hidden="true">02</div><h2>Verify</h2><p>Maven + Testcontainers</p></section>
+  <section class="flow-step" style="--phase:4s;--intro:.69s"><div class="flow-node" aria-hidden="true">03</div><h2>Migrate</h2><p>Flyway → Neon</p></section>
+  <section class="flow-step" style="--phase:6s;--intro:.86s"><div class="flow-node" aria-hidden="true">04</div><h2>Deploy</h2><p>Docker Hub → Render</p></section>
+</div>
+<div class="flow-detail"><section class="detail-item"><h3>Database</h3><p>PostgreSQL Gestito su Neon, Schema Versionato con Flyway e <code>ddl-auto: validate</code>.</p></section><section class="detail-item"><h3>Applicazione</h3><p>JAR Spring Boot In Container Docker su Render; Email via API Brevo.</p></section></div>
+</main>
+<footer><span>UNIVERSITÀ DEGLI STUDI DI NAPOLI FEDERICO II</span><div class="buttons"><a class="navlink" href="slide-03.html">← Indietro</a><button id="pause-flow" type="button" aria-pressed="false">Pausa Flusso</button><button id="replay" type="button">↻ Rivedi Animazione</button><button id="fullscreen" type="button">Schermo Intero</button><a class="navlink" href="slide-04.html">Avanti →</a><span class="page">04</span></div></footer><div class="bar" aria-hidden="true"></div>
+</div>
+<script>
+const stage = document.getElementById('stage');
+document.getElementById('replay').addEventListener('click', () => { stage.classList.remove('animate'); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('animate'))); });
+const pause = document.getElementById('pause-flow');
+pause.addEventListener('click', () => { const paused = stage.classList.toggle('paused'); pause.setAttribute('aria-pressed', String(paused)); pause.textContent = paused ? 'Riprendi Flusso' : 'Pausa Flusso'; });
+document.getElementById('fullscreen').addEventListener('click', async () => { if (window.parent !== window) { window.parent.postMessage('picus-toggle-fullscreen', '*'); return; } try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (error) { console.error('Schermo intero non disponibile', error); } });
+document.addEventListener('keydown', event => { if (event.altKey || event.ctrlKey || event.metaKey) return; if (event.key === 'ArrowLeft') location.href = 'slide-03.html'; if (event.key === 'ArrowRight') location.href = 'slide-04.html'; });
+</script>
+</body>
+</html>

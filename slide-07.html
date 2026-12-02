@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PICUS · Sicurezza e Qualità Architetturale</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="slide-02.css"><link rel="stylesheet" href="slide-07.css">
+</head>
+<body>
+<div class="stage animate quality-page" id="stage">
+<header><div class="brands"><img class="picus-logo" src="picus.png" alt="Logo PICUS"><span class="divider" aria-hidden="true"></span><div class="squad-head"><img src="architecture_squad_logo_trasparente.png" alt="Logo originale Architecture Squad"><span>ARCHITECTURE<br>SQUAD</span></div></div><div class="header-note">SOFTWARE ARCHITECTURE DESIGN<br>GRUPPO 02 · REVIEW 03</div></header>
+<main><div class="quality-heading"><div class="eyebrow">Terza Iterazione · Architettura</div><h1>Sicurezza e <em>Qualità Architetturale</em></h1><p>Rischi Della Seconda Review Affrontati In Questa Iterazione</p></div>
+<div class="quality-list" role="group" aria-label="Seleziona un'area da evidenziare">
+<button class="topic-row" style="--intro:.38s" type="button" aria-pressed="true"><span class="topic-number">01</span><span class="topic-title">Sicurezza</span><span class="topic-description">Ruoli e CSRF · Segreti Fuori Dal Repository · Rimozione H2</span><span class="topic-code">AB-01 / 02 / 07</span></button>
+<button class="topic-row" style="--intro:.54s" type="button" aria-pressed="false"><span class="topic-number">02</span><span class="topic-title">Modularità</span><span class="topic-description">Cicli Rimossi · Confini Tramite .api · Verifica Con ArchUnit</span><span class="topic-code">AB-05 / 06</span></button>
+<button class="topic-row" style="--intro:.70s" type="button" aria-pressed="false"><span class="topic-number">03</span><span class="topic-title">Integrità Dei Workflow</span><span class="topic-description">Stati Centralizzati · Transizioni Non Ammesse Bloccate · Test Dedicati</span><span class="topic-code">AB-09</span></button>
+<button class="topic-row" style="--intro:.86s" type="button" aria-pressed="false"><span class="topic-number">04</span><span class="topic-title">Rischio Ancora Aperto</span><span class="topic-description">Un Nodo · Sessioni Locali · Replica Con Sessioni Condivise O Stateless</span><span class="topic-code">AB-03</span></button>
+</div></main>
+<footer><span>UNIVERSITÀ DEGLI STUDI DI NAPOLI FEDERICO II</span><div class="buttons"><a class="navlink" href="slide-05.html">← Indietro</a><button id="pause-focus" type="button" aria-pressed="false">Pausa Evidenziazione</button><button id="replay" type="button">↻ Rivedi Animazione</button><button id="fullscreen" type="button">Schermo Intero</button><a class="navlink" href="slide-09.html">Avanti →</a><span class="page">08</span></div></footer><div class="bar" aria-hidden="true"></div>
+</div>
+<script>
+const stage = document.getElementById('stage');
+const topics = [...document.querySelectorAll('.topic-row')];
+const pause = document.getElementById('pause-focus');
+let active = 0;
+let timer = null;
+function activate(index) { active = (index + topics.length) % topics.length; topics.forEach((topic,i) => topic.setAttribute('aria-pressed',String(i === active))); }
+function setRunning(running) { if (timer !== null) clearInterval(timer); timer = null; if (running) timer = setInterval(() => activate(active + 1),4800); pause.setAttribute('aria-pressed',String(!running)); pause.textContent = running ? 'Pausa Evidenziazione' : 'Riprendi Evidenziazione'; }
+topics.forEach((topic,i) => topic.addEventListener('click',() => { activate(i); setRunning(false); }));
+pause.addEventListener('click',() => setRunning(timer === null));
+document.getElementById('replay').addEventListener('click', () => { stage.classList.remove('animate'); activate(0); setRunning(!window.matchMedia('(prefers-reduced-motion: reduce)').matches); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('animate'))); });
+document.getElementById('fullscreen').addEventListener('click', async () => { if (window.parent !== window) { window.parent.postMessage('picus-toggle-fullscreen', '*'); return; } try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (error) { console.error('Schermo intero non disponibile', error); } });
+document.addEventListener('keydown', event => { if (event.altKey || event.ctrlKey || event.metaKey) return; if (event.key === 'ArrowLeft') location.href = 'slide-05.html'; if (event.key === 'ArrowRight') location.href = 'slide-09.html'; });
+setRunning(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script>
+</body>
+</html>

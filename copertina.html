@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PICUS · Terza Iterazione · Architecture Squad</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="slide-02.css">
+</head>
+<body>
+<div class="stage animate" id="stage">
+<header><div class="brands"><img class="picus-logo" src="picus.png" alt="Logo PICUS"><span class="divider" aria-hidden="true"></span><div class="squad-head"><img src="architecture_squad_logo_trasparente.png" alt="Logo originale Architecture Squad"><span>ARCHITECTURE<br>SQUAD</span></div></div><div class="header-note">SOFTWARE ARCHITECTURE DESIGN<br>GRUPPO 02 · REVIEW 03</div></header>
+<main><div class="hero"><div class="copy"><div class="eyebrow">Terza Iterazione · Review</div><h1><span>PICUS</span></h1><p class="headline">Review Della <em>Terza Iterazione</em></p><p class="description">Dal Walking Skeleton a Una Baseline Consolidata, Distribuita e Monitorabile.</p></div><div class="visual"><div class="emblem-frame"><div class="orbit" aria-hidden="true"></div><div class="orbit orbit-second" aria-hidden="true"></div><img class="emblem" src="architecture_squad_logo_trasparente.png" alt="Logo originale Architecture Squad"></div><div class="manifesto">“ALL AS ONE”</div></div></div>
+<div class="team"><div class="people"><span class="person" style="--i:0">Daniele Di Sarno</span><span class="person" style="--i:1">Andrea Lieto</span><span class="person" style="--i:2">Federica Mottola</span><span class="person" style="--i:3">Sara Martino</span><span class="person" style="--i:4">Valentino Alberobello</span><span class="person" style="--i:5">Francesco Pio Mainolfi</span><span class="person" style="--i:6">Luigi Gargiulo</span><span class="person" style="--i:7">Giuseppe D’Angelo</span></div></div></main>
+<footer><span>UNIVERSITÀ DEGLI STUDI DI NAPOLI FEDERICO II</span><div class="buttons"><button id="replay" type="button">↻ Rivedi Animazione</button><button id="fullscreen" type="button">Schermo Intero</button><a class="navlink" href="slide-02.html">Avanti →</a><span class="page">01</span></div></footer><div class="bar" aria-hidden="true"></div>
+</div>
+<script>
+const stage = document.getElementById('stage');
+document.getElementById('replay').addEventListener('click', () => { stage.classList.remove('animate'); requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('animate'))); });
+document.getElementById('fullscreen').addEventListener('click', async () => { if (window.parent !== window) { window.parent.postMessage('picus-toggle-fullscreen', '*'); return; } try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (error) { console.error('Schermo intero non disponibile', error); } });
+document.addEventListener('keydown', event => { if (event.key === 'ArrowRight' && !event.altKey && !event.ctrlKey && !event.metaKey) location.href = 'slide-02.html'; });
+</script>
+</body>
+</html>
